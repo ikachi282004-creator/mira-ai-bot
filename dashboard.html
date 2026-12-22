@@ -92,6 +92,37 @@
     #status-msg { font-size: 0.85rem; color: #15803d; margin-left: 12px; font-weight: 600; }
   </style>
 </head>
+<!-- Admin Password Lock Overlay -->
+  <div id="admin-lock" style="
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(248, 245, 240, 0.98);
+    display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, sans-serif;
+  ">
+    <div style="
+      background: #fff; padding: 32px; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      width: 100%; max-width: 340px; text-align: center;
+    ">
+      <h2 style="margin: 0 0 8px; color: #3a2e1f;">Admin Login</h2>
+      <p style="margin: 0 0 20px; color: #7a6f62; font-size: 14px;">
+        Enter password to manage Mira Fashion
+      </p>
+      <input id="admin-pass-input" type="password" placeholder="Enter password" style="
+        width: 100%; padding: 12px; border: 1px solid #ddd;
+        border-radius: 8px; box-sizing: border-box; margin-bottom: 12px;
+        font-size: 15px;
+      " />
+      <button id="admin-unlock-btn" type="button" style="
+        width: 100%; padding: 12px; border: none; border-radius: 8px;
+        background: #3a2e1f; color: #fff; font-size: 15px;
+        cursor: pointer; font-weight: 600;
+      ">Unlock Dashboard</button>
+      <p id="admin-lock-err" style="color: #c0392b; font-size: 13px; margin: 12px 0 0; display: none;">
+        Wrong password. Try again.
+      </p>
+    </div>
+  </div>
 <body>
   <div class="container">
     <h1>Mira AI — Client Dashboard</h1>
@@ -160,6 +191,31 @@
 
   <script>
    const API_BASE = 'https://ai-bot-75yx.onrender.com';
+   // --- Admin Lock Logic ---
+    const ADMIN_PASS = '062005'; // Change this to your own password
+    const lockScreen = document.getElementById('admin-lock');
+    const passInput = document.getElementById('admin-pass-input');
+    const unlockBtn = document.getElementById('admin-unlock-btn');
+    const lockErr = document.getElementById('admin-lock-err');
+
+    if (sessionStorage.getItem('mira_admin_unlocked') === 'true') {
+      lockScreen.style.display = 'none';
+    }
+
+    function tryUnlock() {
+      if (passInput.value === ADMIN_PASS) {
+        sessionStorage.setItem('mira_admin_unlocked', 'true');
+        lockScreen.style.display = 'none';
+      } else {
+        lockErr.style.display = 'block';
+        passInput.value = '';
+      }
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlock();
+    });
     const CLIENT_ID = 'mira-fashion';
 
     async function loadProducts() {
