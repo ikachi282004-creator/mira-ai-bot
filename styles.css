@@ -1,0 +1,440 @@
+/* ============================================================
+   1. WHITE-LABEL DESIGN TOKENS (Rebrand any client here)
+   ============================================================ */
+:root {
+  --brand-dark: #141416;
+  --brand-gold: #c5a868;
+  --brand-gold-light: #e3c98f;
+  --brand-gold-dark: #9e8143;
+  --bg-ivory: #f7f4ee;
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --text-main: #18181b;
+  --text-muted: #5c5b57;
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --shadow-3d:
+    0 24px 50px rgba(20, 20, 22, 0.1),
+    0 8px 18px rgba(197, 168, 104, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ============================================================
+   2. RESET & AMBIENT 3D BACKGROUND
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(197, 168, 104, 0.28), transparent 42%),
+    radial-gradient(circle at 85% 75%, rgba(227, 201, 143, 0.35), transparent 45%),
+    linear-gradient(135deg, #fbf9f5 0%, #efe9dd 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   3. 3D GLASS DEMO STOREFRONT
+   ============================================================ */
+.store {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 80px 24px 120px;
+  perspective: 1200px;
+  text-align: center;
+}
+
+.hero {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 72px 40px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow-3d);
+  transform: rotateX(4deg);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+
+.hero:hover {
+  transform: rotateX(0deg) translateY(-8px) scale(1.01);
+  box-shadow:
+    0 34px 70px rgba(20, 20, 22, 0.14),
+    0 12px 28px rgba(197, 168, 104, 0.22);
+}
+
+.hero-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-gold-dark);
+  background: rgba(197, 168, 104, 0.14);
+  border: 1px solid rgba(197, 168, 104, 0.35);
+  padding: 8px 18px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #141416 0%, #3d3525 55%, #b59247 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.hero .hero-subtitle {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--brand-gold-dark);
+}
+
+.welcome-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 34px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 40px rgba(20, 20, 22, 0.08);
+}
+
+.welcome-section h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   4. FLOATING 3D ORB BUTTON
+   ============================================================ */
+#mira-button {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: radial-gradient(circle at 30% 30%, #3b3730 0%, #141416 65%, #000 100%);
+  color: var(--brand-gold-light);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9998;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.32),
+    0 0 24px rgba(197, 168, 104, 0.38);
+  animation: floatOrb 3.2s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#mira-button:hover {
+  transform: scale(1.1) translateY(-4px);
+}
+
+/* ============================================================
+   5. 3D GLASS CHAT WINDOW
+   ============================================================ */
+#mira-chat {
+  position: fixed;
+  right: 26px;
+  bottom: 104px;
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  height: 580px;
+  max-height: calc(100dvh - 130px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9999;
+  animation: chatPop3D 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #161618 0%, #2a251d 100%);
+  color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(197, 168, 104, 0.25);
+}
+
+.mira-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mira-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-gold-light), var(--brand-gold-dark));
+  color: #141416;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.mira-profile strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.mira-profile p {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mira-profile p::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-btn {
+  background: rgba(197, 168, 104, 0.2);
+  color: var(--brand-gold-light);
+  border: 1px solid rgba(197, 168, 104, 0.45);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#close-chat {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(250, 248, 245, 0.75), rgba(244, 240, 232, 0.75));
+}
+
+.bot-message,
+.user-message {
+  max-width: 84%;
+  padding: 11px 15px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-radius: 16px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.bot-message {
+  align-self: flex-start;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.user-message {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #1a1a1d, #2d2922);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: #ffffff;
+  border: 1px solid var(--brand-gold);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  background: var(--brand-gold);
+  color: #ffffff;
+}
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+#user-input {
+  flex: 1;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #f5f2eb;
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+#user-input:focus {
+  border-color: var(--brand-gold);
+  background: #ffffff;
+}
+
+#send-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--brand-gold-light), var(--brand-gold-dark));
+  color: #141416;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px 12px 10px;
+}
+
+/* RTL Support */
+[dir="rtl"] .bot-message {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 4px;
+}
+
+[dir="rtl"] .user-message {
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 4px;
+}
+
+/* Mobile Fullscreen */
+@media (max-width: 480px) {
+  .store { padding: 40px 16px 110px; }
+  .hero { padding: 44px 22px; transform: none; }
+  #mira-chat {
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes chatPop3D {
+  from { opacity: 0; transform: translateY(20px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* ============================================================
+   7. WHATSAPP HANDOFF BAR
+   ============================================================ */
+.whatsapp-bar {
+  padding: 8px 14px 4px;
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#whatsapp-btn {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.1);
+  color: #15803d;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#whatsapp-btn:hover {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}

@@ -1,0 +1,42 @@
+{
+  "clientId": "mira-fashion",
+  "storeName": "Mira Fashion",
+  "botName": "Mira AI",
+  "whatsappNumber": "96560454629",
+  "currency": "KWD",
+  "accentColor": "#c5a868",
+  "catalog": [
+    {
+      "name": "Cotton Night Co-ord Set",
+      "category": "Women",
+      "color": "Beige",
+      "sizes": "M, L, XL",
+      "price": "6.500 KWD",
+      "inStock": true
+    },
+    {
+      "name": "Embroidered Evening Darra",
+      "category": "Women",
+      "color": "Gold / Ivory",
+      "sizes": "Free Size",
+      "price": "18.000 KWD",
+      "inStock": true
+    },
+    {
+      "name": "Girls Festive Eid Dress",
+      "category": "Girls",
+      "color": "Blush Pink",
+      "sizes": "4-6 Yrs, 7-10 Yrs",
+      "price": "12.500 KWD",
+      "inStock": true
+    },
+    {
+      "name": "fustan",
+      "category": "kids",
+      "color": "black",
+      "sizes": "25",
+      "price": "1",
+      "inStock": true
+    }
+  ]
+}

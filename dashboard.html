@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mira AI — Client Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f7f4ee;
+      color: #18181b;
+      margin: 0;
+      padding: 36px 24px 80px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin: 0 0 6px; }
+    .subtitle { color: #6b6b6b; margin: 0 0 24px; font-size: 0.95rem; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      margin-bottom: 22px;
+    }
+    .kpi-label { font-size: 0.78rem; color: #6b6b6b; text-transform: uppercase; letter-spacing: 0.08em; }
+    .kpi-value { font-size: 2.2rem; font-weight: 800; margin-top: 8px; color: #141416; }
+    .kpi-value.gold { color: #9e8143; }
+    h2 { font-size: 1.15rem; margin: 0 0 14px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #faf9f6;
+      outline: none;
+    }
+    input:focus { border-color: #c5a868; background: #fff; }
+    .btn {
+      background: #141416;
+      color: #e3c98f;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-del {
+      background: rgba(220, 38, 38, 0.1);
+      color: #dc2626;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-del:hover { background: #dc2626; color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    th { font-size: 0.78rem; text-transform: uppercase; color: #6b6b6b; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+    }
+    li:last-child { border-bottom: none; }
+    .time { color: #888; font-size: 0.8rem; }
+    #status-msg { font-size: 0.85rem; color: #15803d; margin-left: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mira AI — Client Dashboard</h1>
+    <p class="subtitle">Manage products & track live analytics for <strong>Mira Fashion</strong></p>
+
+    <div class="kpis">
+      <div class="card" style="margin-bottom:0;">
+        <div class="kpi-label">Total Customer Chats</div>
+        <div class="kpi-value" id="total-chats">0</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="kpi-label">WhatsApp Order Clicks</div>
+        <div class="kpi-value gold" id="wa-clicks">0</div>
+      </div>
+    </div>
+
+    <!-- Add New Product Form -->
+    <div class="card" style="margin-top:22px;">
+      <h2>Add New Product to Bot Catalog</h2>
+      <form id="product-form">
+        <div class="form-grid">
+          <input id="p-name" type="text" placeholder="Product Name (e.g. Silk Jalabiya)" required>
+          <input id="p-category" type="text" placeholder="Category (e.g. Women / Kids)">
+          <input id="p-color" type="text" placeholder="Color (e.g. Ivory / Gold)">
+          <input id="p-sizes" type="text" placeholder="Sizes (e.g. S, M, L, Free)">
+          <input id="p-price" type="text" placeholder="Price (e.g. 14.500 KWD)" required>
+          <input id="p-qty" type="number" min="0" placeholder="Stock Qty (e.g. 12)" required>
+        </div>
+        <button type="submit" class="btn">+ Add Product</button>
+        <span id="status-msg"></span>
+      </form>
+    </div>
+
+    <!-- Live Product Catalog Table -->
+    <div class="card">
+      <h2>Live Product Catalog (Synced with Mira AI)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Color</th>
+              <th>Sizes</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="product-list">
+            <tr><td colspan="7">Loading products...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Customer Questions -->
+    <div class="card">
+      <h2>Recent Customer Questions</h2>
+      <button class="btn" style="margin-bottom:12px;" onclick="loadStats()">Refresh Stats</button>
+      <ul id="recent-list">
+        <li>No chats yet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000';
+    const CLIENT_ID = 'mira-fashion';
+
+    async function loadProducts() {
+      const tbody = document.getElementById('product-list');
+      try {
+        const res = await fetch(`${API_BASE}/api/products/${CLIENT_ID}`);
+        const products = await res.json();
+        if (!products.length) {
+          tbody.innerHTML = '<tr><td colspan="7">No products yet. Add one above!</td></tr>';
+          return;
+        }
+        tbody.innerHTML = products.map((p, i) => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.category}</td>
+            <td>${p.color}</td>
+            <td>${p.sizes}</td>
+            <td>${p.price}</td>
+            <td>${(p.qty !== undefined && p.qty > 0) ? `✅ ${p.qty} pcs` : (p.inStock && p.qty === undefined ? '✅ In Stock' : '❌ Out of Stock')}</td>
+            <td><button class="btn-del" onclick="deleteProduct(${i})">Delete</button></td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="7">Could not reach backend on port 3000.</td></tr>';
+      }
+    }
+
+    document.getElementById('product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('status-msg');
+      const payload = {
+        name: document.getElementById('p-name').value,
+        category: document.getElementById('p-category').value,
+        color: document.getElementById('p-color').value,
+        sizes: document.getElementById('p-sizes').value,
+        price: document.getElementById('p-price').value,
+        qty: document.getElementById('p-qty').value
+      };
+
+      const res = await fetch(`${API_BASE}/api/products/${CLIENT_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        status.textContent = 'Product added & synced to Mira AI!';
+        e.target.reset();
+        loadProducts();
+        setTimeout(() => (status.textContent = ''), 3000);
+      } else {
+        status.textContent = 'Error adding product.';
+      }
+    });
+
+    async function deleteProduct(index) {
+      if (!confirm('Remove this product from the bot catalog?')) return;
+      await fetch(`${API_BASE}/api/products/${CLIENT_ID}/${index}`, { method: 'DELETE' });
+      loadProducts();
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_BASE}/api/analytics/${CLIENT_ID}`);
+        const data = await res.json();
+        document.getElementById('total-chats').textContent = data.totalChats;
+        document.getElementById('wa-clicks').textContent = data.whatsappClicks;
+
+        const list = document.getElementById('recent-list');
+        if (!data.recentQueries.length) {
+          list.innerHTML = '<li>No chats yet.</li>';
+          return;
+        }
+        list.innerHTML = data.recentQueries
+          .map(q => `<li><span>${q.text}</span><span class="time">${q.time}</span></li>`)
+          .join('');
+      } catch (err) {
+        console.error('Stats error:', err);
+      }
+    }
+
+    loadProducts();
+    loadStats();
+  </script>
+</body>
+</html>

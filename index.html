@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mira AI — Personal Shopping Assistant</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Demo Storefront -->
+  <main class="store">
+    <div class="hero">
+      <span class="hero-label">YOUR PERSONAL SHOPPING ASSISTANT</span>
+      <h1>Welcome to Mira Fashion</h1>
+      <p>Discover your perfect style with a little help from Mira.</p>
+      <p class="hero-subtitle">Fashion that feels like you. ✨</p>
+    </div>
+
+    <section class="welcome-section">
+      <h2>Shopping made personal</h2>
+      <p>Tell Mira what you love, what you need, and your budget. She'll help you discover your next favourite outfit.</p>
+    </section>
+  </main>
+
+  <!-- Floating 3D Launcher Button -->
+  <button id="mira-button" aria-label="Open Mira shopping assistant">✦</button>
+
+  <!-- 3D Glass Chat Window -->
+  <section id="mira-chat" class="hidden" aria-label="Mira chat">
+    <header class="chat-header">
+      <div class="mira-profile">
+        <div class="mira-avatar">✦</div>
+        <div>
+          <strong>Mira AI</strong>
+          <p>Online • Personal Stylist</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-btn" aria-label="Switch language">عربي</button>
+        <button id="close-chat" aria-label="Close chat">×</button>
+      </div>
+    </header>
+
+    <div id="chat-messages" aria-live="polite">
+      <div class="bot-message">
+        Hi! I'm Mira ✨
+
+        Welcome! Tell me what you're shopping for, and I'll help you find something you love.
+      </div>
+      <div class="quick-replies" id="quick-replies">
+        <button class="chip" data-msg="Show me new arrivals">New Arrivals</button>
+        <button class="chip" data-msg="I need a party outfit">Party Outfit</button>
+        <button class="chip" data-msg="What is under 15 KWD?">Under 15 KWD</button>
+      </div>
+    </div>
+    <div class="whatsapp-bar">
+      <button id="whatsapp-btn" type="button">
+        <span>Order / Inquire on WhatsApp</span>
+      </button>
+    </div>
+
+    <div class="chat-input">
+      <input
+        id="user-input"
+        type="text"
+        placeholder="Ask Mira anything..."
+        autocomplete="off"
+      >
+      <button id="send-button" aria-label="Send message">➤</button>
+    </div>
+
+    <div class="chat-footer">
+      Powered by Mira AI
+    </div>
+  </section>
+
+  <script src="./mira-widget.js"></script>
+</body>
+</html>
