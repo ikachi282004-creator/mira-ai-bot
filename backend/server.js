@@ -70,6 +70,11 @@ function rateLimit(req, res, next) {
   next();
 }
 
+// Health check
+app.get('/', (req, res) => {
+  res.json({ ok: true, service: 'Mira AI multi-client backend' });
+});
+
 // ============================================================
 // PRODUCT MANAGEMENT ENDPOINTS (Used by Dashboard)
 // ============================================================
@@ -203,12 +208,15 @@ app.post('/api/track-whatsapp', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/analytics/:clientId', (req, res) => {
+function sendAnalytics(req, res) {
   const id = req.params.clientId;
   res.json(
     analytics[id] || { totalChats: 0, whatsappClicks: 0, recentQueries: [] }
   );
-});
+}
+
+app.get('/api/analytics/:clientId', sendAnalytics);
+app.get('/api/stats/:clientId', sendAnalytics);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
