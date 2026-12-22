@@ -4,10 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const CONFIG = {
     apiUrl: embedConfig.apiUrl
       ? `${embedConfig.apiUrl.replace(/\/$/, '')}/api/chat`
-      : 'http://localhost:3000/api/chat',
+      : 'https://ai-bot-75yx.onrender.com/api/chat',
     trackWhatsappUrl: embedConfig.apiUrl
       ? `${embedConfig.apiUrl.replace(/\/$/, '')}/api/track-whatsapp`
-      : 'http://localhost:3000/api/track-whatsapp',
+      : 'https://ai-bot-75yx.onrender.com/api/track-whatsapp',
     clientId: embedConfig.clientId || 'mira-fashion',
     storeName: 'Mira Fashion',
     whatsappNumber: '96560454629' // Digits only, with country code
